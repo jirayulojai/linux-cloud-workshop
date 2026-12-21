@@ -102,13 +102,13 @@ crontab -l">sudo systemctl enable --now crond
 job=&#x27;* * * * * /bin/bash &quot;$HOME/workshop/healthcheck.sh&quot; &gt;&gt; &quot;$HOME/workshop/health.log&quot; 2&gt;&amp;1&#x27;
 { crontab -l 2&gt;/dev/null | grep -Fvx &quot;$job&quot;; printf &#x27;%s\n&#x27; &quot;$job&quot;; } | crontab -
 crontab -l</code></pre></div><p class="expected"><strong>ผลที่คาดหวัง:</strong> มีรายการทุกหนึ่งนาที</p><h3>3. ตรวจผล</h3><p>รอประมาณหนึ่งนาที แล้วตรวจไฟล์</p><div class="code"><button class="copy" type="button">Copy</button><pre><code data-template="tail -n 20 ~/workshop/health.log">tail -n 20 ~/workshop/health.log</code></pre></div><p class="expected"><strong>ผลที่คาดหวัง:</strong> มีรายงานพร้อมเวลา</p><label class="check"><input type="checkbox" data-lab="5"> Cron สร้างรายงานได้โดยไม่ต้องสั่งเอง</label></section><section id="lab6"><div class="eyebrow">LAB 06 · 15 นาที</div><h2>Git Version Control</h2><p>บันทึกประวัติ Script ด้วย Local Git ไม่ต้องใช้บัญชี GitHub</p><h3>1. สร้าง repository</h3><p>ตั้งชื่อและอีเมลเฉพาะ repository นี้</p><div class="code"><button class="copy" type="button">Copy</button><pre><code data-template="cd ~/workshop
+sudo dnf install git -y                                                                                                                                                                                                                                                                                                                                    
 git init
 git config user.name &quot;Linux Student&quot;
 git config user.email &quot;student@example.invalid&quot;
 printf &#x27;.venv/\n*.log\n.env\n__pycache__/\nreport.json\n&#x27; &gt; .gitignore
 git add healthcheck.sh .gitignore
 git commit -m &quot;Initial health check&quot;">cd ~/workshop
-sudo dnf install git -y
 git init
 git config user.name &quot;Linux Student&quot;
 git config user.email &quot;student@example.invalid&quot;
