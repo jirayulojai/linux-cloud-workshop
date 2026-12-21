@@ -47,7 +47,7 @@ curl -fsS http://localhost
 sudo ss -lntp">echo &#x27;&lt;h1&gt;My Linux Server&lt;/h1&gt;&#x27; | sudo tee /usr/share/nginx/html/index.html
 curl -fsS http://localhost
 sudo ss -lntp</code></pre></div><p class="expected"><strong>ผลที่คาดหวัง:</strong> เห็น HTML และ port 80</p><h3>3. ตรวจสอบ firewall</h3><p>ผู้สอนต้องตั้ง Cloud Firewall ให้รับ TCP 80 เฉพาะเครือข่ายอบรม; หาก firewalld ไม่ทำงานให้แจ้งผู้สอน</p><div class="code"><button class="copy" type="button">Copy</button><pre><code data-template="sudo dnf install firewalld -y 
-sudo firewall-cmd --state
+sudo systemctl enable --now firewalld                                                                                                                                                                                                                                                                                                           sudo firewall-cmd --state
 sudo firewall-cmd --permanent --add-service=http
 sudo firewall-cmd --reload
 sudo firewall-cmd --list-all">sudo firewall-cmd --state
